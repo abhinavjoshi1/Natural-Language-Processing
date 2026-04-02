@@ -67,3 +67,15 @@ class TranslationDataset(Dataset):
 
     def __getitem__(self, idx):
         return self.src_data[idx], self.tgt_data[idx]
+    
+
+def collate_fn(batch):
+    src_batch, tgt_batch = zip(*batch)
+
+    src_batch = [torch.tensor(x, dtype=torch.long) for x in src_batch]
+    tgt_batch = [torch.tensor(x, dtype=torch.long) for x in tgt_batch]
+
+    src_padded = pad_sequence(src_batch, padding_value=0)  # <pad>
+    tgt_padded = pad_sequence(tgt_batch, padding_value=0)
+
+    return src_padded, tgt_padded
